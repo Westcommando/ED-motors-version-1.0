@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose how we can help: buy a new electric motor, or request motor repairs, rewinding and maintenance.">
+  <title>How Can We Help You? | ED Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#071522; --navy-2:#0c2032; --blue:#0879d9; --blue-bright:#1597ff; --steel:#aebdca; --ink:#101c27; --paper:#f2f5f7; --white:#fff; --muted:#9aabb9; --line:rgba(255,255,255,.13); --accent:#f0a52b; --max:1180px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"DM Sans",sans-serif; animation: pageIn .5s ease both; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select, textarea { font:inherit; }
+    :focus-visible { outline:3px solid var(--blue-bright); outline-offset:2px; }
+    .container { width:min(var(--max), calc(100% - 48px)); margin-inline:auto; }
+    .topbar { background:#040d15; color:#b8c5cf; font-size:12px; letter-spacing:.06em; }
+    .topbar-inner { min-height:36px; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .topbar strong { color:#fff; font-weight:600; }
+    .top-links { display:flex; gap:22px; }
+    .navbar { position:absolute; z-index:30; width:100%; color:white; border-bottom:1px solid var(--line); }
+    .nav-inner { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { display:flex; align-items:center; gap:12px; font-family:"Barlow Condensed",sans-serif; font-size:27px; font-weight:800; letter-spacing:.04em; }
+    .brand-mark { width:39px; height:39px; display:grid; place-items:center; background:var(--blue); transform:skew(-8deg); }
+    .brand-mark svg { width:24px; height:24px; transform:skew(8deg); }
+    .brand small { display:block; color:#9eafbd; font:600 9px "DM Sans",sans-serif; letter-spacing:.22em; margin-top:-3px; }
+    .nav-links { display:flex; align-items:center; gap:30px; font-size:13px; font-weight:600; color:#d8e0e6; }
+    .nav-links a { transition:color .2s; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color:var(--blue-bright); }
+    .nav-cta, .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 20px; background:var(--blue); color:white; border:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:.25s; cursor:pointer; }
+    .nav-cta:hover, .btn:hover { background:var(--blue-bright); transform:translateY(-3px); box-shadow:0 10px 25px #0879d944; }
+    .btn-lg { padding:18px 26px; font-size:13px; }
+    .btn-ghost { background:transparent; color:var(--navy); border:1px solid #b9c8d3; }
+    .btn-ghost:hover { background:white; color:var(--blue); border-color:var(--blue); box-shadow:none; }
+    .btn-ghost-light { background:transparent; color:white; border:1px solid #ffffff55; }
+    .btn-ghost-light:hover { background:#ffffff1a; box-shadow:none; }
+    .btn-light { background:white; color:var(--navy); white-space:nowrap; }
+    .btn-light:hover { background:#e8f4ff; color:var(--navy); box-shadow:none; }
+    .menu-toggle { display:none; color:white; background:transparent; border:1px solid var(--line); padding:9px 12px; cursor:pointer; }
+    h1, h2, h3 { font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; }
+    .eyebrow { display:flex; align-items:center; gap:12px; color:#69baff; font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:34px; height:2px; background:var(--accent); }
+    .page-hero { position:relative; overflow:hidden; color:white; padding:165px 0 130px; background:radial-gradient(ellipse at 80% 40%,#123b5d 0,transparent 42%), linear-gradient(115deg,#06121d 0%,#0b2236 65%,#071522 100%); }
+    .page-hero::before { content:""; position:absolute; inset:0; opacity:.16; background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px); background-size:52px 52px; mask-image:linear-gradient(90deg,black,transparent 85%); }
+    .page-hero::after { content:""; position:absolute; width:440px; height:440px; border:1px solid #3c83b34a; border-radius:50%; right:6%; top:8%; box-shadow:0 0 0 35px #3c83b315, 0 0 0 75px #3c83b30d; animation:breathe 7s ease-in-out infinite; }
+    .page-hero .container { position:relative; z-index:2; }
+    .crumbs { display:flex; flex-wrap:wrap; gap:10px; color:#8ea3b3; font-size:12px; margin-bottom:26px; }
+    .crumbs a:hover { color:var(--blue-bright); }
+    .page-hero h1 { max-width:760px; margin:20px 0 18px; font-size:clamp(52px,6.6vw,88px); line-height:.92; letter-spacing:-.02em; }
+    .page-hero h1 span { color:var(--blue-bright); }
+    .page-hero p { max-width:540px; color:#b5c5d2; font-size:15px; line-height:1.8; margin:0; }
+    .cta-band { background:linear-gradient(105deg,#0879d9,#07549a); color:white; padding:62px 0; }
+    .cta-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }
+    .cta-inner h2 { font-size:clamp(36px,4vw,52px); margin:0 0 8px; line-height:.95; }
+    .cta-inner p { margin:0; color:#d4eaff; font-size:13px; }
+    .cta-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    footer { background:#040d15; color:white; padding:65px 0 22px; }
+    .footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:45px; padding-bottom:50px; }
+    .footer-about p { color:#8294a3; font-size:12px; line-height:1.8; max-width:280px; }
+    footer h4 { font:700 17px "Barlow Condensed"; letter-spacing:.08em; text-transform:uppercase; margin:4px 0 20px; }
+    .footer-links { display:grid; gap:12px; color:#91a1ad; font-size:12px; }
+    .footer-links a:hover { color:var(--blue-bright); }
+    .footer-bottom { border-top:1px solid #ffffff16; padding-top:20px; display:flex; justify-content:space-between; gap:20px; color:#71818d; font-size:10px; }
+    @keyframes pageIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+    @keyframes breathe { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.04); opacity:.75; } }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:900px) { .nav-links { gap:16px; } .nav-cta { display:none; } .footer-grid { grid-template-columns:1fr 1fr; } .page-hero::after { right:-18%; } }
+    @media (max-width:680px) {
+      .container { width:min(100% - 34px, var(--max)); }
+      .topbar-inner { justify-content:center; } .top-links { display:none; }
+      .nav-inner { min-height:70px; } .menu-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:70px; left:0; right:0; padding:22px; background:#071522; flex-direction:column; align-items:flex-start; border-bottom:1px solid var(--line); }
+      .nav-links.open { display:flex; }
+      .page-hero { padding:128px 0 100px; } .page-hero::after { right:-45%; top:30%; }
+      .cta-inner { display:block; } .cta-actions { margin-top:24px; }
+      .footer-grid { grid-template-columns:1fr 1fr; gap:32px 20px; }
+      .footer-bottom { display:block; line-height:1.8; }
+    }
+    @media (hover:none) { .btn:hover, .nav-cta:hover { transform:none; box-shadow:none; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+
+    .help-hero { padding-bottom:150px; }
+    .options-wrap { position:relative; z-index:5; margin-top:-86px; padding-bottom:30px; }
+    .options { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:34px; }
+    .or-badge { position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); width:58px; height:58px; display:grid; place-items:center; background:var(--navy); color:white; border:6px solid var(--paper); border-radius:50%; font:800 15px "Barlow Condensed"; letter-spacing:.08em; }
+    .option { position:relative; display:flex; flex-direction:column; background:white; border:1px solid #dce5eb; overflow:hidden; box-shadow:0 22px 50px #0b263b14; transition:transform .35s, box-shadow .35s; animation:rise .6s ease both; }
+    .option:nth-child(2) { animation-delay:.12s; }
+    .option:hover, .option:focus-within { transform:translateY(-8px); box-shadow:0 30px 60px #0b263b26; }
+    .option::before { content:""; position:absolute; z-index:3; left:0; right:0; top:0; height:5px; background:var(--blue); }
+    .option.dark { background:linear-gradient(160deg,#0c2438,#06111b); border-color:#17364f; }
+    .option.dark::before { background:var(--accent); }
+    .option-art { height:250px; display:grid; place-items:center; position:relative; overflow:hidden; background:linear-gradient(145deg,#dce8f0,#f5f8fa); }
+    .option.dark .option-art { background:radial-gradient(circle at 50% 55%,#16405f,#0a1d2d 70%); }
+    .option-art::before { content:""; position:absolute; width:210px; height:210px; border:1px dashed #8db6d4; border-radius:50%; animation:spin 40s linear infinite; }
+    .option-art::after { content:""; position:absolute; width:290px; height:290px; border:1px solid #a9c7dc66; border-radius:50%; }
+    .option.dark .option-art::before { border-color:#4e8db8; } .option.dark .option-art::after { border-color:#3c83b344; }
+    .option-art svg { position:relative; z-index:1; width:min(68%,300px); filter:drop-shadow(0 14px 12px #17334a33); transition:transform .45s; }
+    .option:hover .option-art svg { transform:scale(1.06); }
+    .option-body { display:flex; flex-direction:column; flex:1; padding:34px 36px 40px; }
+    .opt-num { color:var(--blue); font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    .option.dark .opt-num { color:var(--accent); }
+    .option h2 { margin:12px 0 14px; font-size:clamp(36px,3.8vw,50px); line-height:.94; color:var(--navy); letter-spacing:-.01em; }
+    .option.dark h2 { color:white; }
+    .option p { margin:0 0 30px; max-width:450px; color:#5d6e7b; font-size:15px; line-height:1.75; }
+    .option.dark p { color:#b5c5d2; }
+    .option .btn { margin-top:auto; align-self:flex-start; }
+    .option .btn::after { content:""; position:absolute; inset:0; z-index:4; } /* whole card is clickable */
+    .help-foot { display:flex; flex-direction:column; align-items:center; gap:14px; padding:46px 0 96px; text-align:center; color:#667582; font-size:13px; }
+    @media (max-width:900px) { .options { grid-template-columns:1fr; gap:26px; } .or-badge { display:none; } .option-art { height:210px; } }
+    @media (max-width:680px) { .help-hero { padding-bottom:130px; } .options-wrap { margin-top:-76px; } .option-body { padding:26px 22px 30px; } .option .btn { align-self:stretch; } .option-art { height:180px; } .option-art::before { width:170px; height:170px; } .option-art::after { width:240px; height:240px; } .help-foot { padding:34px 0 70px; } }
+    @media (hover:none) { .option:hover { transform:none; box-shadow:0 22px 50px #0b263b14; } .option:hover .option-art svg { transform:none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="art-three" viewBox="0 0 260 140" fill="none"><rect x="42" y="38" width="165" height="70" rx="12" fill="#657e90" stroke="#304b60" stroke-width="4"/><path d="M65 42v62m13-62v62m13-62v62m13-62v62m13-62v62m13-62v62m13-62v62m13-62v62" stroke="#263f52" stroke-width="5"/><ellipse cx="42" cy="73" rx="17" ry="35" fill="#aebdc8" stroke="#304b60" stroke-width="4"/><ellipse cx="42" cy="73" rx="8" ry="18" stroke="#304b60" stroke-width="4"/><path d="M207 51h25v44h-25M80 108v13h-20v-13m115 0v13h20v-13" stroke="#304b60" stroke-width="5"/><rect x="110" y="20" width="42" height="18" rx="3" fill="#0879d9"/></symbol>
+      <symbol id="art-stator" viewBox="0 0 260 140" fill="none"><circle cx="130" cy="70" r="62" fill="#657e90" stroke="#304b60" stroke-width="4"/><circle cx="130" cy="70" r="52" fill="#8296a4" stroke="#304b60" stroke-width="3"/><g fill="#e0952c" stroke="#8f5412" stroke-width="2"><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(0 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(30 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(60 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(90 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(120 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(150 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(180 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(210 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(240 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(270 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(300 130 70)"/><rect x="127" y="24" width="6" height="20" rx="3" transform="rotate(330 130 70)"/></g><circle cx="130" cy="70" r="23" fill="#16293a" stroke="#304b60" stroke-width="3"/><circle cx="130" cy="70" r="9" fill="#c3cfd7" stroke="#304b60" stroke-width="3"/><path d="M122 70h16" stroke="#304b60" stroke-width="2"/><path d="M222 24l-15 24h11l-7 20 22-28h-12z" fill="#1597ff"/><path d="M36 100l14-14m-4 18 14-14" stroke="#1597ff" stroke-width="5" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>INDUSTRIAL MOTOR SOLUTIONS</strong> &nbsp;·&nbsp; SUPPLY / REPAIR / REWINDING</span>
+      <div class="top-links"><span>Mon–Fri: 07:30–17:00</span><a href="tel:+27000000000">+27 (0)00 000 0000</a></div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span>ED MOTORS<small>ELECTRICAL MOTOR SPECIALISTS</small></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#services">Services</a><a href="shop.html">Motor shop</a><a href="index.html#about">About us</a><a href="index.html#process">Our process</a><a href="contact.html">Contact</a>
+      </nav>
+      <a class="nav-cta" href="index.html#contact">Request a quote <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero help-hero">
+      <div class="container">
+        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Talk to our team</span></div>
+        <div class="eyebrow">Talk to our team</div>
+        <h1>How can we <span>help you?</span></h1>
+        <p>Tell us what you need and we'll point you in the right direction. Choose an option below to get started.</p>
+      </div>
+    </section>
+
+    <section class="options-wrap">
+      <div class="container">
+        <div class="options">
+          <article class="option">
+            <div class="option-art"><svg role="img" aria-label="Electric motor illustration"><use href="#art-three"/></svg></div>
+            <div class="option-body">
+              <span class="opt-num">Option 01</span>
+              <h2>Buy a New Electric Motor</h2>
+              <p>Looking for a new electric motor? Explore our range of motors and find the right solution for your needs.</p>
+              <a class="btn btn-lg" href="shop.html">Explore Motors <span>→</span></a>
+            </div>
+          </article>
+
+          <div class="or-badge" aria-hidden="true">OR</div>
+
+          <article class="option dark">
+            <div class="option-art"><svg role="img" aria-label="Motor winding illustration"><use href="#art-stator"/></svg></div>
+            <div class="option-body">
+              <span class="opt-num">Option 02</span>
+              <h2>Motor Repairs &amp; Maintenance</h2>
+              <p>Need assistance with an existing motor? Our team provides motor repairs, rewinding and maintenance services.</p>
+              <a class="btn btn-lg" href="contact.html">Request Repair or Maintenance <span>→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="help-foot">
+          <a class="btn btn-ghost" href="index.html"><span>←</span> Back to homepage</a>
+          <span>Not sure which option is right? Start with repairs and we'll guide you.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span>ED MOTORS<small>ELECTRICAL MOTOR SPECIALISTS</small></span></a>
+          <p>Electric motor supply, rewinding and repair services for businesses that keep industry moving.</p>
+        </div>
+        <div><h4>Explore</h4><div class="footer-links"><a href="index.html#services">Our services</a><a href="shop.html">Motor shop</a><a href="index.html#about">About us</a><a href="index.html#process">Our process</a><a href="contact.html">Contact</a></div></div>
+        <div><h4>Our services</h4><div class="footer-links"><a href="shop.html">Motor supply</a><a href="contact.html">Motor rewinding</a><a href="contact.html">Repairs &amp; maintenance</a></div></div>
+        <div><h4>Get in touch</h4><div class="footer-links"><a href="tel:+27000000000">+27 (0)00 000 0000</a><a href="mailto:info@yourcompany.co.za">info@yourcompany.co.za</a><span>18 Rennie Road, Selection Park, Springs</span><span>Mon–Fri: 07:30–17:00</span></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> ED Motors. All rights reserved.</span><span>Built for performance. Designed for industry.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle"), navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => { const o = navLinks.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", o); });
+    navLinks.querySelectorAll("a").forEach(l => l.addEventListener("click", () => navLinks.classList.remove("open")));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
