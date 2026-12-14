@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse electric motors and gearboxes: single-phase, three-phase, DC motors and gearboxes.">
+  <title>Motor Shop | ED Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071522;
+      --navy-2: #0c2032;
+      --blue: #0879d9;
+      --blue-bright: #1597ff;
+      --steel: #aebdca;
+      --ink: #101c27;
+      --paper: #f2f5f7;
+      --white: #fff;
+      --muted: #9aabb9;
+      --line: rgba(255,255,255,.13);
+      --accent: #f0a52b;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 2px; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+
+    /* ---------- Top bar + navigation (same as homepage) ---------- */
+    .topbar { background: #040d15; color: #b8c5cf; font-size: 12px; letter-spacing: .06em; }
+    .topbar-inner { min-height: 36px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .topbar strong { color: #fff; font-weight: 600; }
+    .top-links { display: flex; gap: 22px; }
+    .navbar { position: absolute; z-index: 30; width: 100%; color: white; border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Barlow Condensed", sans-serif; font-size: 27px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; background: var(--blue); transform: skew(-8deg); }
+    .brand-mark svg { width: 24px; height: 24px; transform: skew(8deg); }
+    .brand small { display: block; color: #9eafbd; font: 600 9px "DM Sans", sans-serif; letter-spacing: .22em; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 600; color: #d8e0e6; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--blue-bright); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; background: var(--blue); color: white; border: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: .25s; cursor: pointer; }
+    .nav-cta:hover, .btn:hover { background: var(--blue-bright); transform: translateY(-3px); box-shadow: 0 10px 25px #0879d944; }
+    .menu-toggle { display: none; color: white; background: transparent; border: 1px solid var(--line); padding: 9px 12px; cursor: pointer; }
+    h1, h2, h3 { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: #69baff; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--accent); }
+
+    /* ---------- Page hero ---------- */
+    .page-hero { position: relative; overflow: hidden; color: white; padding: 170px 0 78px; background: radial-gradient(ellipse at 80% 40%, #123b5d 0, transparent 42%), linear-gradient(115deg, #06121d 0%, #0b2236 65%, #071522 100%); }
+    .page-hero::before { content: ""; position: absolute; inset: 0; opacity: .16; background-image: linear-gradient(rgba(255,255,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.11) 1px, transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(90deg, black, transparent 85%); }
+    .page-hero::after { content: ""; position: absolute; width: 440px; height: 440px; border: 1px solid #3c83b34a; border-radius: 50%; right: 6%; top: 8%; box-shadow: 0 0 0 35px #3c83b315, 0 0 0 75px #3c83b30d; }
+    .page-hero .container { position: relative; z-index: 2; }
+    .crumbs { display: flex; gap: 10px; color: #8ea3b3; font-size: 12px; margin-bottom: 26px; }
+    .crumbs a:hover { color: var(--blue-bright); }
+    .page-hero h1 { max-width: 720px; margin: 20px 0 18px; font-size: clamp(52px, 6.4vw, 84px); line-height: .92; letter-spacing: -.02em; }
+    .page-hero h1 span { color: var(--blue-bright); }
+    .page-hero p { max-width: 520px; color: #b5c5d2; font-size: 15px; line-height: 1.8; margin: 0; }
+
+    /* ---------- Category bar ---------- */
+    .shop-bar { position: sticky; top: 0; z-index: 20; background: rgba(242,245,247,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #dbe4ea; }
+    .shop-bar-inner { display: flex; align-items: center; gap: 22px; padding: 14px 0; }
+    .tabs { display: flex; gap: 8px; flex: 1; overflow-x: auto; scrollbar-width: none; padding: 2px; scroll-snap-type: x proximity; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 9px; padding: 12px 16px; background: white; border: 1px solid #d3dee6; color: #3b4d5b; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .tab:hover { border-color: var(--blue); color: var(--blue); }
+    .tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: white; }
+    .tab .count { font-size: 10px; padding: 2px 7px; background: #e8f4ff; color: var(--blue); }
+    .tab[aria-pressed="true"] .count { background: #ffffff1f; color: #cfe8ff; }
+    .search { position: relative; flex: none; width: 250px; }
+    .search input { width: 100%; padding: 13px 14px 13px 40px; border: 1px solid #d3dee6; background: white; color: var(--ink); font-size: 13px; }
+    .search input::placeholder { color: #8a9ba8; }
+    .search svg { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: #7c8f9d; pointer-events: none; }
+
+    /* ---------- Listings ---------- */
+    .listings { padding: 28px 0 100px; min-height: 520px; }
+    .notice { display: none; margin: 8px 0 4px; padding: 13px 16px; background: #fff6e3; border: 1px solid #f0d9a4; color: #7a5a14; font-size: 13px; line-height: 1.6; }
+    .notice.show { display: block; }
+    .result-line { color: #667582; font-size: 13px; margin: 20px 0 0; }
+    .cat-section { padding-top: 42px; }
+    .cat-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 2px solid #dce5eb; position: relative; }
+    .cat-head::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 74px; height: 2px; background: var(--blue); }
+    .cat-head h2 { margin: 0; font-size: clamp(34px, 4.2vw, 50px); line-height: .95; color: var(--navy); }
+    .cat-head p { max-width: 400px; margin: 0; color: #667582; font-size: 13px; line-height: 1.7; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .p-card { background: white; border: 1px solid #dce5eb; display: flex; flex-direction: column; overflow: hidden; transition: transform .3s, box-shadow .3s; animation: rise .45s ease both; }
+    .p-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px #0b263b16; }
+    .p-image { height: 190px; display: grid; place-items: center; background: linear-gradient(145deg,#dce8f0,#f5f8fa); position: relative; overflow: hidden; }
+    .p-image::before { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid #a9c7dc; border-radius: 50%; box-shadow: 0 0 0 22px #0879d90a, 0 0 0 48px #0879d908; }
+    .p-image svg { width: 70%; max-height: 145px; position: relative; z-index: 1; filter: drop-shadow(0 12px 9px #17334a30); }
+    .p-image img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+    .stock { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 6px 9px; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #e3f7ee; color: #0e7a4c; }
+    .stock.out { background: #fdecec; color: #b3261e; }
+    .p-info { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .shop-tag { align-self: flex-start; background: #e8f4ff; color: var(--blue); padding: 6px 9px; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .p-info h3 { margin: 13px 0 8px; color: var(--navy); font: 700 25px/1.05 "Barlow Condensed"; text-transform: uppercase; }
+    .p-info > p { color: #71808c; font-size: 13px; line-height: 1.65; margin: 0 0 16px; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 0 0 18px; padding: 14px 0 0; border-top: 1px solid #e7edf1; }
+    .specs div { min-width: 0; }
+    .specs dt { color: #8a9ba8; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .specs dd { margin: 3px 0 0; color: var(--navy); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+    .p-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #e7edf1; padding-top: 16px; }
+    .price small { display: block; color: #8a9ba8; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .price strong { color: var(--navy); font-size: 19px; }
+    .btn-sm { padding: 12px 16px; font-size: 11px; }
+    .empty { text-align: center; padding: 90px 20px; color: #667582; }
+    .empty h3 { margin: 0 0 10px; font-size: 38px; color: var(--navy); }
+    .empty p { margin: 0 auto 22px; max-width: 420px; line-height: 1.7; font-size: 14px; }
+    .skeleton { height: 420px; background: linear-gradient(100deg, #e6edf2 30%, #f4f7f9 50%, #e6edf2 70%); background-size: 220% 100%; animation: shimmer 1.4s linear infinite; border: 1px solid #dce5eb; }
+
+    /* ---------- CTA + footer (same as homepage) ---------- */
+    .cta-band { background: linear-gradient(105deg, #0879d9, #07549a); color: white; padding: 62px 0; }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta-inner h2 { font-size: clamp(36px, 4vw, 52px); margin: 0 0 8px; line-height: .95; }
+    .cta-inner p { margin: 0; color: #d4eaff; font-size: 13px; }
+    .btn-light { background: white; color: var(--navy); white-space: nowrap; }
+    .btn-light:hover { background: #e8f4ff; color: var(--navy); }
+    footer { background: #040d15; color: white; padding: 65px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 45px; padding-bottom: 50px; }
+    .footer-about p { color: #8294a3; font-size: 12px; line-height: 1.8; max-width: 280px; }
+    footer h4 { font: 700 17px "Barlow Condensed"; letter-spacing: .08em; text-transform: uppercase; margin: 4px 0 20px; }
+    .footer-links { display: grid; gap: 12px; color: #91a1ad; font-size: 12px; }
+    .footer-links a:hover { color: var(--blue-bright); }
+    .footer-bottom { border-top: 1px solid #ffffff16; padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; color: #71818d; font-size: 10px; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes shimmer { to { background-position: -220% 0; } }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; } .nav-cta { display: none; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .shop-bar-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+      .search { width: 100%; }
+      .page-hero::after { right: -18%; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .topbar-inner { justify-content: center; } .top-links { display: none; }
+      .nav-inner { min-height: 70px; } .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 22px; background: #071522; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .page-hero { padding: 130px 0 56px; }
+      .page-hero::after { right: -45%; top: 30%; }
+      .listings { padding-bottom: 70px; }
+      .cat-head { display: block; }
+      .cat-head p { margin-top: 12px; }
+      .product-grid { grid-template-columns: 1fr; gap: 14px; }
+      .p-image { height: 170px; }
+      .p-info { padding: 20px; }
+      .cta-inner { display: block; } .cta-inner .btn { margin-top: 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+      .footer-bottom { display: block; line-height: 1.8; }
+    }
+    @media (hover: none) {
+      .p-card:hover { transform: none; box-shadow: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable product illustrations (used when a sheet row has no Image URL) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="art-single" viewBox="0 0 260 140" fill="none"><rect x="55" y="38" width="140" height="68" rx="12" fill="#8296a4" stroke="#304b60" stroke-width="4"/><path d="M75 42v60m14-60v60m14-60v60m14-60v60m14-60v60m14-60v60m14-60v60" stroke="#304b60" stroke-width="5"/><ellipse cx="55" cy="72" rx="16" ry="34" fill="#c3cfd7" stroke="#304b60" stroke-width="4"/><path d="M195 55h28v34h-28M80 106v13h-18m105-13v13h18" stroke="#304b60" stroke-width="5"/><rect x="111" y="20" width="40" height="18" rx="3" fill="#0879d9"/><circle cx="226" cy="72" r="11" fill="#0879d9"/></symbol>
+      <symbol id="art-three" viewBox="0 0 260 140" fill="none"><rect x="42" y="38" width="165" height="70" rx="12" fill="#657e90" stroke="#304b60" stroke-width="4"/><path d="M65 42v62m13-62v62m13-62v62m13-62v62m13-62v62m13-62v62m13-62v62m13-62v62" stroke="#263f52" stroke-width="5"/><ellipse cx="42" cy="73" rx="17" ry="35" fill="#aebdc8" stroke="#304b60" stroke-width="4"/><ellipse cx="42" cy="73" rx="8" ry="18" stroke="#304b60" stroke-width="4"/><path d="M207 51h25v44h-25M80 108v13h-20v-13m115 0v13h20v-13" stroke="#304b60" stroke-width="5"/><rect x="110" y="20" width="42" height="18" rx="3" fill="#0879d9"/></symbol>
+      <symbol id="art-dc" viewBox="0 0 260 140" fill="none"><rect x="22" y="66" width="30" height="12" rx="3" fill="#c3cfd7" stroke="#304b60" stroke-width="3"/><rect x="50" y="40" width="128" height="64" rx="18" fill="#8296a4" stroke="#304b60" stroke-width="4"/><path d="M70 44v56M158 44v56" stroke="#304b60" stroke-width="4"/><rect x="178" y="46" width="36" height="52" rx="8" fill="#587184" stroke="#304b60" stroke-width="4"/><circle cx="196" cy="72" r="10" fill="#0879d9" stroke="#304b60" stroke-width="3"/><path d="M196 46V32h14M196 98v14h14" stroke="#304b60" stroke-width="4"/><path d="M76 104v14H54m100-14v14h22" stroke="#304b60" stroke-width="5"/><rect x="96" y="22" width="40" height="18" rx="3" fill="#0879d9"/></symbol>
+      <symbol id="art-gear" viewBox="0 0 260 140" fill="none"><rect x="44" y="62" width="48" height="16" rx="3" fill="#c3cfd7" stroke="#304b60" stroke-width="3"/><rect x="82" y="40" width="14" height="60" rx="3" fill="#8296a4" stroke="#304b60" stroke-width="3"/><rect x="92" y="34" width="100" height="76" rx="12" fill="#657e90" stroke="#304b60" stroke-width="4"/><circle cx="142" cy="72" r="27" fill="#aebdc8" stroke="#304b60" stroke-width="4"/><circle cx="142" cy="72" r="12" fill="#304b60"/><circle cx="142" cy="72" r="5" fill="#c3cfd7"/><g fill="#304b60"><circle cx="105" cy="47" r="3"/><circle cx="179" cy="47" r="3"/><circle cx="105" cy="97" r="3"/><circle cx="179" cy="97" r="3"/></g><rect x="192" y="64" width="42" height="16" rx="3" fill="#c3cfd7" stroke="#304b60" stroke-width="3"/><path d="M108 110v12H88m88-12v12h20" stroke="#304b60" stroke-width="5"/><rect x="122" y="18" width="40" height="16" rx="3" fill="#0879d9"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>INDUSTRIAL MOTOR SOLUTIONS</strong> &nbsp;·&nbsp; SUPPLY / REPAIR / REWINDING</span>
+      <div class="top-links"><span>Mon–Fri: 07:30–17:00</span><a href="tel:+27000000000">+27 (0)00 000 0000</a></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span>
+        <span>ED MOTORS<small>ELECTRICAL MOTOR SPECIALISTS</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#services">Services</a><a href="shop.html" aria-current="page">Motor shop</a><a href="index.html#about">About us</a><a href="index.html#process">Our process</a><a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="index.html#contact">Request a quote <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Motor shop</span></div>
+        <div class="eyebrow">Browse our range</div>
+        <h1>Find the right motor.<br><span>Get moving again.</span></h1>
+        <p>Choose a category, compare specifications and send us an enquiry. Can't see the motor you need? Send us the nameplate details and we'll help source it.</p>
+      </div>
+    </section>
+
+    <div class="shop-bar">
+      <div class="container shop-bar-inner">
+        <div class="tabs" id="tabs" role="group" aria-label="Product categories"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search motors, kW, voltage…" aria-label="Search products" autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <section class="listings" aria-live="polite">
+      <div class="container">
+        <div class="notice" id="notice"></div>
+        <p class="result-line" id="resultLine"></p>
+        <div id="listings"></div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="contact">
+      <div class="container cta-inner">
+        <div><h2>Can't find your motor?</h2><p>Send us the nameplate details and our team will help you source the right match.</p></div>
+        <a class="btn btn-light" href="mailto:info@yourcompany.co.za?subject=Motor%20enquiry">Request a quotation &nbsp; ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span>ED MOTORS<small>ELECTRICAL MOTOR SPECIALISTS</small></span></a>
+          <p>Electric motor supply, rewinding and repair services for businesses that keep industry moving.</p>
+        </div>
+        <div><h4>Explore</h4><div class="footer-links"><a href="index.html#services">Our services</a><a href="shop.html">Motor shop</a><a href="index.html#about">About us</a><a href="index.html#process">Our process</a><a href="index.html#contact">Contact</a></div></div>
+        <div><h4>Our services</h4><div class="footer-links"><a href="index.html#services">Motor supply</a><a href="index.html#services">Motor rewinding</a><a href="index.html#services">Repairs &amp; maintenance</a></div></div>
+        <div><h4>Get in touch</h4><div class="footer-links"><a href="tel:+27000000000">+27 (0)00 000 0000</a><a href="mailto:info@yourcompany.co.za">info@yourcompany.co.za</a><span>Your street address, City</span><span>Mon–Fri: 07:30–17:00</span></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> ED Motors. All rights reserved.</span><span>Built for performance. Designed for industry.</span></div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================
+       SAMPLE PRODUCTS (preview only)
+       Shown only while SHEET_CSV_URL below is empty. Once you paste
+       your Google Sheet link, this block is ignored and can be deleted.
+       ========================================================== -->
+  <script type="text/plain" id="sampleCsv">Category,Name,Description,Power,Voltage,Speed,Ratio,Type,Price,Image URL,In Stock,Show
+Single-Phase Induction Motors,0.75 kW Single-Phase Motor,"Capacitor-start motor for compressors, pumps and workshop machinery.",0.75 kW,230 V,2800 rpm,,Frame 80 / foot mount,3650,,Yes,Yes
+Single-Phase Induction Motors,1.5 kW Single-Phase Motor,Capacitor-run motor for general-purpose equipment and light industrial duty.,1.5 kW,230 V,1400 rpm,,Frame 90L / foot mount,5200,,Yes,Yes
+Three-Phase Induction Motors,2.2 kW Three-Phase Motor,"Cast-iron frame motor for pumps, fans and conveyors.",2.2 kW,400 V,1400 rpm,,Frame 90L / foot mount,4350,,Yes,Yes
+Three-Phase Induction Motors,5.5 kW Three-Phase Motor,Heavy-duty motor for demanding industrial machinery and continuous operation.,5.5 kW,400 V,1440 rpm,,Frame 132S / foot mount,8900,,No,Yes
+DC Motors,24 V Permanent Magnet DC Motor,"Compact DC motor for conveyors, gates and battery-powered equipment.",250 W,24 V DC,3000 rpm,,Frame 80 / flange,3400,,Yes,Yes
+DC Motors,90 V DC Motor,Variable-speed DC motor for machine tools and controlled-speed drives.,1.5 kW,90 V DC,1800 rpm,,Frame 100 / foot mount,9800,,Yes,Yes
+Gearboxes,NMRV 050 Worm Gearbox,"Aluminium-housed worm reduction gearbox for conveyors, mixers and hoists.",Up to 1.5 kW,,,1:7.5 to 1:100,Worm / foot mount,3850,,Yes,Yes
+Gearboxes,Helical Inline Gearbox,Compact helical reduction for efficient continuous-duty drives.,Up to 4 kW,,,1:3 to 1:60,Helical inline / foot mount,7400,,Yes,Yes</script>
+
+  <script>
+    /* ==========================================================
+       SHOP SETTINGS: the only part you need to edit
+       ----------------------------------------------------------
+       1. In Google Sheets: File > Share > Publish to web
+          Choose your products sheet and "Comma-separated values (.csv)", then Publish.
+       2. Paste the link it gives you between the quotes below.
+       ========================================================== */
+    const SHOP = {
+      SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnxZAAqI18SASRJO5rMu3yg40wNx9K4GrLpA2p6sAUv-pAvcAvaQV7BypgUsnFUq0oK6BOFHyq8YaH/pub?gid=327449194&single=true&output=csv",
+      CURRENCY: "R",                           // shown before numeric prices
+      ENQUIRY_EMAIL: "info@yourcompany.co.za"  // where the Enquire buttons send email
+    };
+
+    /* Category order and short descriptions. Sheet rows are matched to these
+       by keyword, so "Gear Boxes", "gearbox" etc. all land in Gearboxes.
+       Any other category in the sheet gets its own tab automatically. */
+    const CATEGORIES = [
+      { key: "single", name: "Single-Phase Induction Motors", tag: "Single-phase", art: "art-single", match: /single/i,
+        blurb: "Versatile motors for workshops, compressors, pumps and smaller equipment on a standard supply." },
+      { key: "three", name: "Three-Phase Induction Motors", tag: "Three-phase", art: "art-three", match: /three|3\s*-?\s*phase/i,
+        blurb: "Robust, efficient motors for industrial machinery, fans, conveyors and demanding duty." },
+      { key: "dc", name: "DC Motors", tag: "DC motor", art: "art-dc", match: /\bdc\b|direct/i,
+        blurb: "Controllable-speed motors for machine tools, battery-powered and variable-speed applications." },
+      { key: "gear", name: "Gearboxes", tag: "Gearbox", art: "art-gear", match: /gear/i,
+        blurb: "Reduction gearboxes for controlled speed and torque, ready to pair with your motor." }
+    ];
+
+    /* ---------- Helpers ---------- */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    function parseCSV(text) {
+      text = text.replace(/^\uFEFF/, "");
+      const rows = []; let row = [], f = "", q = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+        else if (c === '"') q = true;
+        else if (c === ",") { row.push(f); f = ""; }
+        else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); f = ""; rows.push(row); row = []; }
+        else f += c;
+      }
+      if (f !== "" || row.length) { row.push(f); rows.push(row); }
+      return rows.filter(r => r.some(c => c.trim() !== ""));
+    }
+
+    function toProducts(csv) {
+      const rows = parseCSV(csv);
+      if (rows.length < 2) return [];
+      const heads = rows[0].map(norm);
+      const get = (r, names) => { for (const n of names) { const i = heads.indexOf(n); if (i > -1 && (r[i] || "").trim()) return r[i].trim(); } return ""; };
+      const no = v => /^(no|n|false|0|out|outofstock|soldout|hide|hidden)$/i.test(norm(v));
+      return rows.slice(1).map(r => ({
+        category: get(r, ["category", "range"]) || "Other",
+        name: get(r, ["name", "product", "title", "productname"]),
+        desc: get(r, ["description", "details", "desc"]),
+        specs: [
+          ["Power", get(r, ["power", "kw", "powerkw"])],
+          ["Voltage", get(r, ["voltage", "volts", "v"])],
+          ["Speed", get(r, ["speed", "rpm"])],
+          ["Ratio", get(r, ["ratio"])],
+          ["Frame / type", get(r, ["frame", "frametype", "mounting", "type"])]
+        ].filter(s => s[1]),
+        price: get(r, ["price", "cost"]),
+        image: get(r, ["imageurl", "image", "photo", "picture"]),
+        inStock: !no(get(r, ["instock", "stock", "available", "availability"])),
+        show: !no(get(r, ["show", "visible", "display", "active"]))
+      })).filter(p => p.name && p.show);
+    }
+
+    function categoryFor(raw) {
+      const hit = CATEGORIES.find(c => c.match.test(raw));
+      return hit || { key: slug(raw) || "other", name: raw, tag: raw, art: "art-three", blurb: "" };
+    }
+
+    function formatPrice(v) {
+      if (!v) return "Request price";
+      if (/^[\d\s.,]+$/.test(v)) {
+        const n = parseFloat(v.replace(/\s/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", "."));
+        if (!isNaN(n)) return SHOP.CURRENCY + "\u00A0" + n.toLocaleString("en-ZA", { maximumFractionDigits: 2 });
+      }
+      return v;
+    }
+
+    /* ---------- State + rendering ---------- */
+    let products = [];          // [{...product, cat}]
+    let activeKey = "all";
+    let query = "";
+    const tabsEl = $("tabs"), listEl = $("listings"), lineEl = $("resultLine"), noticeEl = $("notice");
+
+    function buildTabs() {
+      const order = [], seen = new Set();
+      CATEGORIES.forEach(c => { if (products.some(p => p.cat.key === c.key)) { order.push(c); seen.add(c.key); } });
+      products.forEach(p => { if (!seen.has(p.cat.key)) { order.push(p.cat); seen.add(p.cat.key); } });
+      CATEGORIES.forEach(c => { if (!seen.has(c.key)) { order.push(c); seen.add(c.key); } }); // keep the four main tabs even if empty
+      window.__order = order;
+      const count = k => products.filter(p => k === "all" || p.cat.key === k).length;
+      tabsEl.innerHTML = [{ key: "all", name: "All products" }, ...order].map(c =>
+        `<button class="tab" type="button" data-key="${esc(c.key)}" aria-pressed="${c.key === activeKey}">${esc(c.name)} <span class="count">${count(c.key)}</span></button>`
+      ).join("");
+    }
+
+    function cardHTML(p, i) {
+      const art = p.image && /^https?:\/\//i.test(p.image)
+        ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-art="${p.cat.art}">`
+        : `<svg role="img" aria-label="${esc(p.cat.tag)} illustration"><use href="#${p.cat.art}"/></svg>`;
+      const specs = p.specs.length ? `<dl class="specs">${p.specs.map(s => `<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl>` : "";
+      const mail = `mailto:${encodeURIComponent(SHOP.ENQUIRY_EMAIL).replace("%40", "@")}?subject=${encodeURIComponent("Enquiry: " + p.name)}&body=${encodeURIComponent("Hi ED Motors,\n\nI'd like to enquire about: " + p.name + "\n\nName:\nCompany:\nContact number:\n")}`;
+      return `<article class="p-card" style="animation-delay:${Math.min(i, 8) * 40}ms">
+        <div class="p-image">${art}<span class="stock${p.inStock ? "" : " out"}">${p.inStock ? "In stock" : "Out of stock"}</span></div>
+        <div class="p-info">
+          <span class="shop-tag">${esc(p.cat.tag)}</span>
+          <h3>${esc(p.name)}</h3>
+          ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}
+          ${specs}
+          <div class="p-bottom"><div class="price"><small>Price</small><strong>${esc(formatPrice(p.price))}</strong></div><a class="btn btn-sm" href="${mail}">Enquire <span>↗</span></a></div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const matches = products.filter(p =>
+        (activeKey === "all" || p.cat.key === activeKey) &&
+        (!q || [p.name, p.desc, p.cat.name, p.price, ...p.specs.map(s => s[1])].join(" ").toLowerCase().includes(q)));
+
+      tabsEl.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t.dataset.key === activeKey));
+
+      if (!matches.length) {
+        lineEl.textContent = "";
+        listEl.innerHTML = `<div class="empty"><h3>No products found</h3><p>${q ? "Nothing matches your search in this category. Try a different word, or clear the search." : "There are no products listed in this category right now. Contact us and we'll source it for you."}</p><a class="btn" href="mailto:${esc(SHOP.ENQUIRY_EMAIL)}?subject=Motor%20enquiry">Ask our team &nbsp; ↗</a></div>`;
+        return;
+      }
+      lineEl.textContent = `Showing ${matches.length} product${matches.length === 1 ? "" : "s"}`;
+
+      let n = 0;
+      listEl.innerHTML = (window.__order || []).map(c => {
+        const items = matches.filter(p => p.cat.key === c.key);
+        if (!items.length) return "";
+        return `<section class="cat-section" id="${esc(c.key)}">
+          <div class="cat-head"><h2>${esc(c.name)}</h2>${c.blurb ? `<p>${esc(c.blurb)}</p>` : ""}</div>
+          <div class="product-grid">${items.map(p => cardHTML(p, n++)).join("")}</div>
+        </section>`;
+      }).join("");
+    }
+
+    function setCategory(key, pushHash) {
+      activeKey = key;
+      if (pushHash) history.replaceState(null, "", key === "all" ? location.pathname + location.search : "#" + key);
+      render();
+    }
+
+    function load(csv, isSample) {
+      products = toProducts(csv).map(p => ({ ...p, cat: categoryFor(p.category) }));
+      const wanted = decodeURIComponent(location.hash.slice(1));
+      activeKey = (window.__order || []).some(c => c.key === wanted) || CATEGORIES.some(c => c.key === wanted) ? wanted : "all";
+      buildTabs();
+      if (!CATEGORIES.concat(window.__order).some(c => c.key === activeKey)) activeKey = "all";
+      render();
+      if (isSample) {
+        noticeEl.textContent = "Showing sample products. Add your Google Sheet link to SHEET_CSV_URL in this page's script to show your own listings.";
+        noticeEl.classList.add("show");
+      }
+    }
+
+    function showError(kind) {
+      const local = location.protocol === "file:";
+      const tip = local
+        ? "You're viewing this page as a local file. Browsers often block loading the sheet that way, so upload the page to your web host (or open it through a local server) and try again."
+        : (kind === "render" ? "The sheet loaded but its contents couldn't be read. Check that the first row has the column headings from the template." : "We couldn't load our product list right now. Please try again shortly, or contact us and we'll help you directly.");
+      listEl.innerHTML = `<div class="empty"><h3>Products unavailable</h3><p>${esc(tip)}</p><a class="btn" href="mailto:${esc(SHOP.ENQUIRY_EMAIL)}?subject=Motor%20enquiry">Contact us &nbsp; ↗</a></div>`;
+      tabsEl.innerHTML = "";
+      lineEl.textContent = "";
+    }
+
+    /* ---------- Events ---------- */
+    tabsEl.addEventListener("click", e => {
+      const b = e.target.closest(".tab"); if (!b) return;
+      setCategory(b.dataset.key, true);
+    });
+    $("search").addEventListener("input", e => { query = e.target.value; render(); });
+    // If a product photo fails to load, fall back to the illustration
+    listEl.addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName !== "IMG") return;
+      const holder = document.createElement("span");
+      holder.innerHTML = `<svg role="img" aria-label="Product illustration"><use href="#${img.dataset.art || "art-three"}"/></svg>`;
+      img.replaceWith(holder.firstChild);
+    }, true);
+    window.addEventListener("hashchange", () => {
+      const k = decodeURIComponent(location.hash.slice(1));
+      if (!k) setCategory("all", false);
+      else if ((window.__order || []).some(c => c.key === k)) setCategory(k, false);
+    });
+
+    /* ---------- Start ---------- */
+    listEl.innerHTML = `<div class="product-grid" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
+    if (SHOP.SHEET_CSV_URL) {
+      fetch(SHOP.SHEET_CSV_URL)
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(t => { try { load(t, false); } catch (err) { console.error("Shop: could not display products", err); showError("render"); } })
+        .catch(err => { console.error("Shop: could not load the product sheet", err); showError("fetch"); });
+    } else {
+      load($("sampleCsv").textContent.trim(), true);
+    }
+
+    // Mobile navigation + footer year (same as homepage)
+    const menuToggle = $("menuToggle"), navLinks = $("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(l => l.addEventListener("click", () => navLinks.classList.remove("open")));
+    $("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
